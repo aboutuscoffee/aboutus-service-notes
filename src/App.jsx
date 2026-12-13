@@ -1,8 +1,14 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import RecordTab from './components/RecordTab.jsx';
 import SummaryTab from './components/SummaryTab.jsx';
 
 export default function App() {
+  useEffect(() => {
+    if ('caches' in window) {
+      caches.keys().then(names => Promise.all(names.map(n => caches.delete(n))));
+    }
+  }, []);
+
   const [tab, setTab] = useState('record');
   const [refreshKey, setRefreshKey] = useState(0);
 
